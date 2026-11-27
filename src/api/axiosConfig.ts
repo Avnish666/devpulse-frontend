@@ -14,4 +14,19 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Handle expired or invalid JWT
+api.interceptors.response.use(
+  (response) => response,
+
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("jwt");
+
+      window.location.replace("/");
+    }
+
+    return Promise.reject(error);
+  }
+);
+
 export default api;
