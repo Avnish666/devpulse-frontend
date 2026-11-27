@@ -61,10 +61,9 @@ function Dashboard() {
       setHeatmapData(heatmap);
   
     } catch (err) {
-  
-      console.error(err);
-  
-    }
+  console.error(err);
+  setError("Failed to load dashboard. Please try again.");
+}
   
   };
 
@@ -101,13 +100,34 @@ function Dashboard() {
   
   }, []);
 
-  if (!data) {
-    return (
-      <div className="text-white p-10">
-        Loading...
-      </div>
-    );
-  }
+if (error) {
+  return (
+    <div className="min-h-screen bg-[#09090B]
+                    text-white flex flex-col
+                    items-center justify-center">
+
+      <h2>{error}</h2>
+
+      <button
+        onClick={loadDashboard}
+        className="mt-4 bg-purple-600 px-6 py-2 rounded-lg"
+      >
+        Retry
+      </button>
+
+    </div>
+  );
+}
+
+if (!data) {
+  return (
+    <div className="min-h-screen bg-[#09090B]
+                    text-white flex
+                    items-center justify-center">
+      Loading Dashboard...
+    </div>
+  );
+}
 
   return (
     <div
